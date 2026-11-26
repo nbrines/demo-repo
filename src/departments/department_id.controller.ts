@@ -6,7 +6,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 export class DepartmentsController {
   constructor(private departmentsService: DepartmentsService) {}
 
-  @Get() // <-- Removed @UseGuards(JwtAuthGuard) temporarily for testing
+  @Get()
   async getAll() {
     return this.departmentsService.getAll();
   }
@@ -18,7 +18,7 @@ export class DepartmentsController {
   }
 
   @UseGuards(JwtAuthGuard)
-  @Post(':id')
+  @Post()
   async create(@Body() body: any) {
     return this.departmentsService.create(body);
   }
